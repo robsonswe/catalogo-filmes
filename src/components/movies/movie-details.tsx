@@ -1,9 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
+import FavoriteButton from "@/components/favorites/favorite-button";
+import { useFavorites } from "@/hooks/use-favorites";
 import type { Movie } from "@/types/movie";
 
 type MovieDetailsProps = {
@@ -11,6 +13,8 @@ type MovieDetailsProps = {
 };
 
 export default function MovieDetails({ movie }: MovieDetailsProps) {
+  const { isFavorite, toggleFavorite } = useFavorites();
+
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
       <Link
@@ -21,8 +25,8 @@ export default function MovieDetails({ movie }: MovieDetailsProps) {
         Voltar
       </Link>
 
-      <article className="flex flex-col gap-6 sm:max-w-4xl sm:flex-row">
-        <div className="relative aspect-[2/3] w-full shrink-0 overflow-hidden rounded-xl bg-muted sm:w-64">
+      <article className="flex flex-col gap-8 sm:flex-row sm:gap-10">
+        <div className="relative aspect-[2/3] w-full shrink-0 overflow-hidden rounded-lg border border-border bg-muted sm:w-64">
           <Image
             src={movie.imagem}
             alt={movie.titulo}
@@ -32,16 +36,26 @@ export default function MovieDetails({ movie }: MovieDetailsProps) {
           />
         </div>
 
-        <div className="flex flex-1 flex-col gap-4">
+        <div className="flex flex-1 flex-col gap-8">
           <div className="flex flex-col gap-2">
-            <Badge variant="secondary" className="w-fit bg-primary/15 text-primary">
-              {movie.genero}
-            </Badge>
-            <h1 className="text-2xl font-semibold sm:text-3xl">{movie.titulo}</h1>
-            <p className="text-sm text-muted-foreground">{movie.ano}</p>
+            <div className="flex items-start justify-between gap-4">
+              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                {movie.titulo}
+              </h1>
+              <FavoriteButton
+                id={movie.id}
+                isFavorite={isFavorite(movie.id)}
+                onToggle={toggleFavorite}
+                className="size-10 shrink-0"
+              />
+            </div>
+            <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
+              {movie.genero} · {movie.ano}
+            </p>
           </div>
-          <Separator />
-          <p className="leading-relaxed">{movie.sinopse}</p>
+          <p className="max-w-prose leading-relaxed text-foreground/80">
+            {movie.sinopse}
+          </p>
         </div>
       </article>
     </main>

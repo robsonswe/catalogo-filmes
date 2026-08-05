@@ -16,14 +16,14 @@ export default function MovieCard({
   onToggleFavorite,
 }: MovieCardProps) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card p-3 transition-colors duration-200 hover:border-primary/40">
+    <article className="flex flex-col overflow-hidden rounded-lg border border-border bg-card p-3">
       <div className="relative aspect-[2/3] overflow-hidden rounded-md bg-muted">
         <Image
           src={movie.imagem}
           alt={movie.titulo}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className="object-cover"
         />
         <FavoriteButton
           id={movie.id}

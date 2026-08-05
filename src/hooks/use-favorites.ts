@@ -1,26 +1,28 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useEffect, useState } from "react";
+
+const STORAGE_KEY = "favoritos";
 
 export function useFavorites() {
-  const [favorites, setFavorites] = useState<Set<number>>(new Set());
+  const [favorites, setFavorites] = useState<number[]>([]);
 
-  const toggleFavorite = useCallback((id: number) => {
-    setFavorites((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
+  useEffect(() => {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored) setFavorites(JSON.parse(stored));
   }, []);
 
-  const isFavorite = useCallback(
-    (id: number) => favorites.has(id),
-    [favorites],
-  );
+  function toggleFavorite(id: number) {
+    const next = favorites.includes(id)
+      ? favorites.filter((f) => f !== id)
+      : [...favorites, id];
+    setFavorites(next);
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  }
 
-  return { toggleFavorite, isFavorite };
+  function isFavorite(id: number) {
+    return favorites.includes(id);
+  }
+
+  return { favorites, toggleFavorite, isFavorite };
 }

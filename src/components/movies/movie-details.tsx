@@ -53,9 +53,11 @@ export default function MovieDetails({ movie }: MovieDetailsProps) {
               {movie.genero} · {movie.ano}
             </p>
           </div>
-          <p className="max-w-prose leading-relaxed text-foreground/80">
-            {movie.sinopse}
-          </p>
+          <div className="rounded-lg border border-border bg-card p-6">
+            <p className="max-w-prose leading-relaxed text-foreground/80">
+              {movie.sinopse}
+            </p>
+          </div>
         </div>
       </article>
     </main>

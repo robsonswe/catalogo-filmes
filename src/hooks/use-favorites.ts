@@ -9,7 +9,10 @@ export function useFavorites() {
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored) setFavorites(JSON.parse(stored));
+    if (stored) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setFavorites(JSON.parse(stored));
+    }
   }, []);
 
   function toggleFavorite(id: number) {

@@ -8,9 +8,6 @@ export default function Home() {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
-      <h1 className="mb-6 text-2xl font-semibold sm:text-3xl">
-        Catálogo de Filmes
-      </h1>
       <MovieCatalog movies={movies} />
     </main>
   );

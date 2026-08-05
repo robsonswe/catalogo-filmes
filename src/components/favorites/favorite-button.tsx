@@ -26,14 +26,17 @@ export default function FavoriteButton({
       aria-label={isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}
       aria-pressed={isFavorite}
       className={cn(
-        "rounded-full bg-background/80 backdrop-blur",
-        isFavorite && "text-red-500",
+        "rounded-full bg-background/80 backdrop-blur transition-transform active:scale-90",
+        isFavorite && "text-primary",
         className,
       )}
       onClick={() => onToggle(id)}
     >
       <Heart
-        className={cn("size-4", isFavorite && "fill-current")}
+        className={cn(
+          "size-4 transition-transform",
+          isFavorite && "scale-110 fill-current",
+        )}
         aria-hidden="true"
       />
     </Button>
